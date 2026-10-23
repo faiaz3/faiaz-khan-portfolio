@@ -1,0 +1,218 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="dark"] {
+  --bg-primary: #07080F;
+  --bg-secondary: #0B0D17;
+  --bg-card: #111322;
+  --bg-card-alt: #15182B;
+  --bg-glass: rgba(17, 19, 34, 0.82);
+  --bg-nav: rgba(7, 8, 15, 0.85);
+  --border-color: rgba(124, 92, 252, 0.2);
+  --border-subtle: rgba(124, 92, 252, 0.14);
+  --border-hover: #7C5CFC;
+  --accent-start: #6C5CE7;
+  --accent-end: #7C5CFC;
+  --accent-text: #7C5CFC;
+  --text-primary: #FFFFFF;
+  --text-secondary: #94A3B8;
+  --text-muted: #64748B;
+  --badge-bg: rgba(108, 92, 231, 0.15);
+  --badge-text: #8B78FF;
+  --badge-border: rgba(139, 120, 255, 0.25);
+  --card-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+  --card-hover-shadow: 0 16px 36px -8px rgba(108, 92, 231, 0.28), 0 4px 16px -4px rgba(124, 92, 252, 0.18);
+  --progress-track: #1B1E32;
+  --radial-glow: rgba(108, 92, 231, 0.16);
+}
+
+[data-theme="light"] {
+  --bg-primary: #FFFFFF;
+  --bg-secondary: #F8FAFC;
+  --bg-card: #FFFFFF;
+  --bg-card-alt: #F1F5F9;
+  --bg-glass: rgba(255, 255, 255, 0.88);
+  --bg-nav: rgba(255, 255, 255, 0.88);
+  --border-color: #E2E8F0;
+  --border-subtle: #E2E8F0;
+  --border-hover: #6C5CE7;
+  --accent-start: #6C5CE7;
+  --accent-end: #5B4BC4;
+  --accent-text: #6C5CE7;
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --text-muted: #64748B;
+  --badge-bg: #EEF2FF;
+  --badge-text: #4F46E5;
+  --badge-border: rgba(79, 70, 229, 0.2);
+  --card-shadow: 0 10px 30px -10px rgba(108, 92, 231, 0.12);
+  --card-hover-shadow: 0 18px 36px -10px rgba(108, 92, 231, 0.24), 0 6px 18px -4px rgba(108, 92, 231, 0.14);
+  --progress-track: #E2E8F0;
+  --radial-glow: rgba(108, 92, 231, 0.08);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition:
+      background-color 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+      color 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+/* Seamless 0.35s Theme Transitions across all themed elements */
+.theme-surface,
+.theme-card,
+.theme-badge,
+.theme-border,
+header,
+section,
+footer,
+article,
+div,
+span,
+p,
+h1,
+h2,
+h3,
+h4,
+a,
+button,
+input,
+select,
+textarea {
+  transition-property: background-color, border-color, color, box-shadow;
+  transition-duration: 0.35s;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Theme Utility Classes */
+.bg-theme-primary {
+  background-color: var(--bg-primary);
+}
+
+.bg-theme-secondary {
+  background-color: var(--bg-secondary);
+}
+
+.bg-theme-card {
+  background-color: var(--bg-card);
+  box-shadow: var(--card-shadow);
+}
+
+.bg-theme-card-alt {
+  background-color: var(--bg-card-alt);
+}
+
+.text-theme-primary {
+  color: var(--text-primary);
+}
+
+.text-theme-secondary {
+  color: var(--text-secondary);
+}
+
+.text-theme-accent {
+  color: var(--accent-text);
+}
+
+.border-theme {
+  border-color: var(--border-color);
+}
+
+.badge-theme {
+  background-color: var(--badge-bg);
+  color: var(--badge-text);
+  border: 1px solid var(--badge-border);
+}
+
+.btn-purple-gradient {
+  background: linear-gradient(135deg, var(--accent-start) 0%, var(--accent-end) 100%);
+  color: #FFFFFF;
+  box-shadow: 0 8px 24px -6px rgba(108, 92, 231, 0.45);
+  transition:
+    transform 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+    filter 0.25s ease;
+}
+
+.btn-purple-gradient:hover,
+.btn-purple-gradient:focus-visible {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px -6px rgba(124, 92, 252, 0.6);
+  filter: brightness(1.06);
+}
+
+.btn-purple-gradient:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.btn-outline-theme {
+  background-color: transparent;
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  transition:
+    transform 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.btn-outline-theme:hover,
+.btn-outline-theme:focus-visible {
+  transform: translateY(-4px);
+  border-color: var(--border-hover);
+  box-shadow: 0 10px 25px -8px rgba(108, 92, 231, 0.28);
+  background-color: var(--badge-bg);
+}
+
+.btn-outline-theme:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Interactive Card Hover Lift & Purple Glow */
+.interactive-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--card-shadow);
+  transition:
+    transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+    border-color 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+    background-color 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.interactive-card:hover,
+.interactive-card:focus-within {
+  transform: translateY(-4px);
+  border-color: var(--border-hover);
+  box-shadow: var(--card-hover-shadow);
+}
+
+/* Ambient Floating Animation for Hero Code Card (4px to 6px over 4s infinite ease-in-out) */
+@keyframes floatCodeCard {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-float-code {
+  animation: floatCodeCard 4s ease-in-out infinite;
+}
+
+/* Subtle Ambient Purple Radial Glow */
+.ambient-purple-glow {
+  background: radial-gradient(circle, var(--radial-glow) 0%, transparent 70%);
+}
